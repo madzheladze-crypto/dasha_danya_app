@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Наша семья</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --ink:#2E1F2E;
+  --bg:#FBF0EA;
+  --card:#FFFFFF;
+  --gold:#B8863F;
+  --sage:#7C8A6E;
+  --sage-light:#DCE2D2;
+  --blush:#E9C9C0;
+  --line:rgba(46,31,46,0.10);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Work Sans',sans-serif;
+  min-height:100vh;
+  padding-bottom:84px;
+  -webkit-tap-highlight-color:transparent;
+}
+.display{font-family:'Fraunces',serif;}
+
+/* ---------- HERO ---------- */
+.hero{padding:26px 20px 18px;text-align:center;position:relative;}
+.tree{
+  min-height:40px;
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:1px;flex-wrap:wrap;margin-bottom:8px;
+}
+.monogram{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:15px;color:var(--gold);letter-spacing:0.04em;margin-bottom:4px;}
+.names{font-family:'Fraunces',serif;font-size:34px;font-weight:600;line-height:1.05;margin:2px 0 4px;}
+.tagline{font-size:12.5px;color:var(--sage);letter-spacing:0.06em;text-transform:uppercase;}
+
+.counter-wrap{margin-top:20px;}
+.counter-label{font-size:12.5px;opacity:0.55;margin-bottom:8px;}
+.countdown{display:flex;justify-content:center;gap:9px;}
+.cd-box{background:var(--card);border-radius:14px;padding:12px 5px;width:62px;box-shadow:0 6px 18px rgba(46,31,46,0.06);}
+.cd-num{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--gold);}
+.cd-label{font-size:9.5px;opacity:0.55;text-transform:uppercase;letter-spacing:0.05em;margin-top:2px;}
+
+/* ---------- CONTENT ---------- */
+.view{display:none;padding:6px 18px 20px;}
+.view.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.card{background:var(--card);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(46,31,46,0.05);}
+.section-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:0 0 4px;}
+.section-sub{font-size:13px;opacity:0.6;margin:0 0 14px;}
+
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-weight:600;font-size:15px;cursor:pointer;transition:transform .12s ease;font-family:'Work Sans',sans-serif;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--gold);color:#fff;}
+.btn-ghost{background:var(--sage-light);color:var(--ink);}
+.btn-outline{background:transparent;border:1.5px solid var(--sage);color:var(--sage);}
+
+textarea, input[type=text], input[type=date], select{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;
+  font-family:'Work Sans',sans-serif;font-size:14px;resize:none;background:#fff;color:var(--ink);
+}
+textarea:focus, input:focus, select:focus{outline:none;border-color:var(--gold);}
+.field-label{font-size:12px;opacity:0.6;margin:0 0 5px;display:block;}
+.field-gap{height:10px;}
+
+/* Level system */
+.level-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+.level-icon{
+  width:56px;height:56px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  background:linear-gradient(145deg,var(--blush),var(--gold));
+  box-shadow:0 6px 16px rgba(184,134,63,0.35);
+}
+.level-tag{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;}
+.level-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;line-height:1.15;margin-top:2px;}
+.xp-bar{height:10px;background:var(--sage-light);border-radius:8px;overflow:hidden;position:relative;}
+.xp-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--sage),var(--gold));transition:width .5s ease;}
+.xp-txt{font-size:12px;opacity:0.55;margin-top:7px;}
+.level-strip{display:flex;gap:10px;overflow-x:auto;margin-top:18px;padding-bottom:4px;scrollbar-width:none;}
+.level-strip::-webkit-scrollbar{display:none;}
+.level-node{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:52px;}
+.level-node .dot{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  background:var(--sage-light);opacity:0.4;filter:grayscale(0.6);
+  transition:all .2s ease;
+}
+.level-node.done .dot{opacity:1;filter:none;background:var(--blush);}
+.level-node.current .dot{
+  opacity:1;filter:none;background:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,134,63,0.25);
+  transform:scale(1.12);
+}
+.level-node .lv-label{font-size:9px;text-align:center;opacity:0.55;line-height:1.2;}
+.level-node.current .lv-label{opacity:1;font-weight:700;color:var(--gold);}
+
+/* Cards feed */
+.feed-card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(46,31,46,0.04);border-left:3px solid var(--blush);}
+.feed-card .who{font-weight:600;font-size:13.5px;color:var(--gold);margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+.feed-card .txt{font-size:14px;line-height:1.5;}
+.feed-card .when{font-size:11px;opacity:0.45;margin-top:6px;}
+
+.moment-card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 6px 18px rgba(46,31,46,0.06);}
+.moment-card img{width:100%;display:block;max-height:340px;object-fit:cover;background:var(--sage-light);}
+.moment-meta{padding:12px 14px;}
+.moment-meta .who{font-weight:600;font-size:13.5px;}
+.moment-meta .cap{font-size:13.5px;margin-top:2px;opacity:0.85;}
+.moment-meta .when{font-size:11px;opacity:0.45;margin-top:5px;}
+
+.empty{text-align:center;padding:26px 10px;opacity:0.5;font-size:13.5px;}
+
+.file-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--sage);border-radius:12px;padding:16px;font-size:13.5px;color:var(--sage);cursor:pointer;margin-bottom:10px;}
+.file-btn input{display:none;}
+.preview-wrap{position:relative;margin-bottom:10px;}
+.preview-wrap img{width:100%;border-radius:12px;max-height:220px;object-fit:cover;}
+.preview-wrap .rm{position:absolute;top:8px;right:8px;background:rgba(46,31,46,0.65);color:#fff;border:none;border-radius:50%;width:26px;height:26px;font-size:14px;cursor:pointer;}
+
+.mood-row{display:flex;gap:8px;margin-bottom:10px;}
+.mood-opt{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--sage-light);font-size:20px;cursor:pointer;border:2px solid transparent;}
+.mood-opt.sel{border-color:var(--gold);background:var(--blush);}
+
+.tabs2{display:flex;gap:8px;margin-bottom:16px;}
+.tab2{flex:1;text-align:center;padding:10px;border-radius:12px;background:var(--sage-light);font-size:13px;font-weight:600;cursor:pointer;opacity:0.55;}
+.tab2.active{opacity:1;background:var(--blush);}
+.sub{display:none;}
+.sub.active{display:block;}
+
+.capsule-card{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(46,31,46,0.04);}
+.capsule-card.locked{background:linear-gradient(135deg,#efe6db,#f3ebe4);}
+.capsule-lock{font-size:13px;opacity:0.6;display:flex;align-items:center;gap:6px;}
+.capsule-card .who{font-weight:600;font-size:13.5px;color:var(--gold);margin-bottom:3px;}
+
+.bucket-item{display:flex;align-items:center;gap:10px;padding:11px 0;}
+.bucket-item-wrap{border-bottom:1px solid var(--line);}
+.bucket-item-wrap:last-child{border-bottom:none;}
+.bucket-check{
+  width:22px;height:22px;border-radius:7px;border:2px solid var(--sage);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;font-size:13px;color:#fff;
+}
+.bucket-check.done{background:var(--sage);}
+.bucket-txt{flex:1;font-size:14px;}
+.bucket-txt.done{opacity:0.45;text-decoration:line-through;}
+.bucket-by{font-size:10.5px;opacity:0.45;}
+.bucket-actions{display:flex;gap:4px;margin-left:auto;flex-shrink:0;}
+
+/* Edit/delete actions + comments */
+.item-actions{display:flex;gap:8px;margin-top:10px;}
+.act-btn{background:var(--sage-light);border:none;border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer;font-family:'Work Sans',sans-serif;}
+.act-btn:active{transform:scale(0.96);}
+.act-btn-sm{background:var(--sage-light);border:none;border-radius:8px;width:28px;height:28px;font-size:12px;cursor:pointer;flex-shrink:0;}
+.act-btn-sm:active{transform:scale(0.94);}
+.edited-tag{font-size:10px;opacity:0.5;font-weight:400;}
+
+.comments-block{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.comment-item{display:flex;align-items:baseline;gap:6px;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap;}
+.comment-who{font-weight:600;color:var(--sage);flex-shrink:0;}
+.comment-txt{flex:1;min-width:60%;opacity:0.9;word-break:break-word;overflow-wrap:anywhere;}
+.comment-del{background:none;border:none;color:var(--ink);opacity:0.3;cursor:pointer;font-size:11px;padding:0 2px;flex-shrink:0;}
+.comment-add{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.comment-add input{width:100%;padding:8px 10px;font-size:12px;border-radius:10px;}
+.comment-row2{display:flex;gap:6px;}
+.comment-row2 input{min-width:0;flex:1;padding:8px 10px;font-size:12px;border-radius:10px;}
+.comment-send{background:var(--gold);color:#fff;border:none;border-radius:10px;width:36px;flex-shrink:0;font-size:14px;cursor:pointer;}
+.comment-send:active{transform:scale(0.94);}
+
+/* "More" section: tabs */
+.tabsX{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;scrollbar-width:none;padding-bottom:2px;}
+.tabsX::-webkit-scrollbar{display:none;}
+.tabX{flex:0 0 auto;padding:9px 14px;border-radius:12px;background:var(--sage-light);font-size:12.5px;font-weight:600;cursor:pointer;opacity:0.55;white-space:nowrap;}
+.tabX.active{opacity:1;background:var(--blush);}
+.subX{display:none;}
+.subX.active{display:block;animation:fade .25s ease;}
+
+/* Date wheel */
+.wheel-wrap{position:relative;width:210px;height:210px;margin:12px auto 16px;}
+.wheel{width:100%;height:100%;border-radius:50%;box-shadow:0 8px 24px rgba(46,31,46,0.18);transition:transform 3.2s cubic-bezier(0.15,0.85,0.25,1);background:var(--sage-light);}
+.wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:22px;color:var(--gold);z-index:2;filter:drop-shadow(0 2px 3px rgba(46,31,46,0.3));}
+.wheel-result{text-align:center;font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;min-height:24px;margin-bottom:14px;color:var(--gold);padding:0 10px;}
+
+.idea-item{display:flex;align-items:center;gap:10px;padding:9px 0;}
+.idea-item-wrap{border-bottom:1px solid var(--line);}
+.idea-item-wrap:last-child{border-bottom:none;}
+.idea-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.idea-txt{flex:1;font-size:13.5px;}
+.done-form{background:var(--bg);border-radius:14px;padding:12px;margin:2px 0 12px;}
+
+.today-question{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;line-height:1.3;margin:2px 0 14px;color:var(--ink);}
+.watch-review{font-size:11.5px;opacity:0.7;margin-top:4px;font-style:italic;}
+
+/* Achievements */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;}
+.ach-badge{background:var(--sage-light);border-radius:14px;padding:14px 8px;text-align:center;opacity:0.35;filter:grayscale(0.7);}
+.ach-badge.unlocked{opacity:1;filter:none;background:linear-gradient(145deg,var(--blush),var(--gold));}
+.ach-icon{font-size:24px;margin-bottom:6px;}
+.ach-label{font-size:10px;font-weight:600;line-height:1.25;}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+.stat-box{background:var(--sage-light);border-radius:14px;padding:14px;text-align:center;}
+.stat-num{font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--gold);}
+.stat-label{font-size:11px;opacity:0.6;margin-top:3px;}
+
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;box-shadow:0 -6px 20px rgba(46,31,46,0.07);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:none;background:none;cursor:pointer;color:var(--ink);opacity:0.4;font-family:'Work Sans',sans-serif;font-size:8.5px;transition:opacity .15s ease, transform .15s ease;}
+.nav-item.active{opacity:1;color:var(--gold);transform:translateY(-2px);}
+.nav-item .nic{font-size:16px;}
+
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:20;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tree" id="tree"></div>
+  <div class="monogram">Д ♥ Д</div>
+  <div class="names">Семья Даши и Дани</div>
+  <div class="tagline">Живём вместе с 14 августа</div>
+  <div class="counter-wrap">
+    <div class="counter-label">Мы семья уже</div>
+    <div class="countdown" id="countdown"></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <div class="card">
+    <div class="section-title">Уровень семьи</div>
+    <div class="level-header">
+      <div class="level-icon" id="levelIcon">🌱</div>
+      <div>
+        <div class="level-tag">Уровень <span id="levelNum">1</span></div>
+        <div class="level-title" id="levelTitle">—</div>
+      </div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+    <div class="xp-txt" id="xpTxt"></div>
+    <div class="level-strip" id="levelStrip"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Вопрос дня</div>
+    <div class="today-question" id="todayQuestion">—</div>
+    <input type="text" id="answerName" placeholder="Ваше имя">
+    <div class="field-gap"></div>
+    <textarea id="answerText" rows="3" placeholder="Ваш ответ..."></textarea>
+    <div class="field-gap"></div>
+    <button class="btn btn-primary" onclick="addAnswer()">Ответить</button>
+    <div id="answerList" style="margin-top:14px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Наша статистика</div>
+    <div class="stats-grid" id="statsGrid"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Общая хронология</div>
+    <div class="section-sub">Всё, что вы добавили в приложение, — одной лентой по времени</div>
+  </div>
+  <div id="timelineList"></div>
+</div>
+
+<!-- WISHES -->
+<div class="view" id="view-wishes">
+  <div class="card">
+    <div class="section-title">Пожелание семье</div>
+    <div class="section-sub">Каждое сообщение — новый листик на дереве 🌿</div>
+    <label class="field-label">Ваше имя</label>
+    <input type="text" id="wishName" placeholder="Как вас представить?">
+    <div class="field-gap"></div>
+    <label class="field-label">Пожелание</label>
+    <textarea id="wishText" rows="3" placeholder="Пусть в вашем доме всегда..."></textarea>
+    <div class="field-gap"></div>
+    <button class="btn btn-primary" onclick="addWish()">Отправить</button>
+  </div>
+  <div id="wishList"></div>
+</div>
+
+<!-- MOMENTS -->
+<div class="view" id="view-moments">
+  <div class="card">
+    <div class="section-title">Поделиться моментом</div>
+    <div class="section-sub">Фото из жизни семьи — с любого телефона</div>
+    <div class="preview-wrap" id="previewWrap" style="display:none;">
+      <img id="previewImg" src="">
+      <button class="rm" onclick="clearPreview()">✕</button>
+    </div>
+    <label class="file-btn" id="fileBtn">
+      <span>📷</span><span>Выбрать фото</span>
+      <input type="file" accept="image/*" id="fileInput" onchange="onFile(event)">
+    </label>
+    <input type="text" id="momentName" placeholder="Ваше имя">
+    <div class="field-gap"></div>
+    <input type="text" id="momentCap" placeholder="Подпись (по желанию)">
+    <div class="field-gap"></div>
+    <button class="btn btn-primary" onclick="addMoment()">Опубликовать</button>
+  </div>
+  <div id="momentList"></div>
+</div>
+
+<!-- MEMORIES -->
+<div class="view" id="view-memories">
+  <div class="card">
+    <div class="section-title">Заметка на память</div>
+    <div class="section-sub">Момент, мысль, шутка дня — что угодно стоящее того, чтобы не забыть</div>
+    <label class="field-label">Настроение</label>
+    <div class="mood-row" id="moodRow">
+      <div class="mood-opt" data-m="😂">😂</div>
+      <div class="mood-opt" data-m="🥹">🥹</div>
+      <div class="mood-opt" data-m="😍">😍</div>
+      <div class="mood-opt" data-m="🤔">🤔</div>
+      <div class="mood-opt" data-m="🎉">🎉</div>
+    </div>
+    <input type="text" id="memName" placeholder="Ваше имя">
+    <div class="field-gap"></div>
+    <textarea id="memText" rows="3" placeholder="Опишите момент..."></textarea>
+    <div class="field-gap"></div>
+    <button class="btn btn-primary" onclick="addMemory()">Сохранить в летопись</button>
+  </div>
+  <div id="memList"></div>
+</div>
+
+<!-- CAPSULE + BUCKET -->
+<div class="view" id="view-capsule">
+  <div class="tabs2">
+    <div class="tab2 active" data-s="cap" onclick="switchSub('cap')">⏳ Капсула времени</div>
+    <div class="tab2" data-s="buck" onclick="switchSub('buck')">✅ Мечты вместе</div>
+  </div>
+
+  <div class="sub active" id="sub-cap">
+    <div class="card">
+      <div class="section-title">Письмо в будущее</div>
+      <div class="section-sub">Напишите сообщение, которое откроется в выбранный день</div>
+      <input type="text" id="capName" placeholder="Ваше имя">
+      <div class="field-gap"></div>
+      <textarea id="capText" rows="3" placeholder="Дорогие Даша и Даня, к этому дню..."></textarea>
+      <div class="field-gap"></div>
+      <label class="field-label">Открыть письмо</label>
+      <input type="date" id="capDate">
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addCapsule()">Запечатать</button>
+    </div>
+    <div id="capsuleList"></div>
+  </div>
+
+  <div class="sub" id="sub-buck">
+    <div class="card">
+      <div class="section-title">Список мечт</div>
+      <div class="section-sub">Что хотите сделать вместе как семья</div>
+      <input type="text" id="bucketText" placeholder="Например: испечь пирог по бабушкиному рецепту">
+      <div class="field-gap"></div>
+      <input type="text" id="bucketBy" placeholder="Ваше имя">
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addBucket()">Добавить в список</button>
+    </div>
+    <div class="card" id="bucketCard" style="display:none;">
+      <div id="bucketList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DATES: wheel + archive -->
+<div class="view" id="view-dates">
+  <div class="card" style="text-align:center;">
+    <div class="section-title">Колесо свиданий</div>
+    <div class="section-sub">Не можете решить, чем заняться вечером? Пусть решит колесо 🎡</div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">▼</div>
+      <div class="wheel" id="wheel"></div>
+    </div>
+    <div class="wheel-result" id="wheelResult"></div>
+    <button class="btn btn-primary" onclick="spinWheel()">Крутить колесо</button>
+  </div>
+  <div class="card">
+    <div class="section-title" style="font-size:16px;">Идеи для колеса</div>
+    <div class="section-sub">Отмеченные «уже было» выбывают из колеса и попадают в архив ниже</div>
+    <input type="text" id="ideaText" placeholder="Например: ужин при свечах дома">
+    <div class="field-gap"></div>
+    <button class="btn btn-ghost" onclick="addIdea()">Добавить идею</button>
+    <div style="height:12px;"></div>
+    <div id="ideaList"></div>
+  </div>
+  <div class="card">
+    <div class="section-title" style="font-size:16px;">📖 Архив свиданий</div>
+    <div class="section-sub">Как прошло, куда ходили, что делали</div>
+  </div>
+  <div id="dateArchiveList"></div>
+</div>
+
+<!-- MORE: gratitude jar, achievements, dates, watch list -->
+<div class="view" id="view-more">
+  <div class="tabsX" id="moreTabs">
+    <div class="tabX active" data-s="gratitude" onclick="switchMore('gratitude')">🙏 Благодарность</div>
+    <div class="tabX" data-s="ach" onclick="switchMore('ach')">🏅 Ачивки</div>
+    <div class="tabX" data-s="events" onclick="switchMore('events')">🗓️ Даты</div>
+    <div class="tabX" data-s="watch" onclick="switchMore('watch')">🎬 Смотреть/читать</div>
+    <div class="tabX" data-s="qbank" onclick="switchMore('qbank')">💭 Копилка вопросов</div>
+  </div>
+
+  <div class="subX active" id="subX-gratitude">
+    <div class="card">
+      <div class="section-title">Банка благодарности</div>
+      <div class="section-sub" id="gratitudeCount">Пока пусто</div>
+      <input type="text" id="gratName" placeholder="Ваше имя">
+      <div class="field-gap"></div>
+      <textarea id="gratText" rows="2" placeholder="Спасибо за..."></textarea>
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addGratitude()">Положить в банку</button>
+    </div>
+    <div id="gratitudeList"></div>
+  </div>
+
+  <div class="subX" id="subX-ach">
+    <div class="card">
+      <div class="section-title">Ачивки</div>
+      <div class="section-sub">Копятся сами за активность в приложении</div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </div>
+
+  <div class="subX" id="subX-events">
+    <div class="card">
+      <div class="section-title">Важные даты</div>
+      <div class="section-sub">Дни рождения, годовщины — что угодно, что хочется отмечать</div>
+      <input type="text" id="eventLabel" placeholder="Например: День рождения Наташи">
+      <div class="field-gap"></div>
+      <input type="date" id="eventDate">
+      <div class="field-gap"></div>
+      <select id="eventYearly">
+        <option value="yes">Повторяется каждый год</option>
+        <option value="no">Разовая дата</option>
+      </select>
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addEvent()">Добавить дату</button>
+    </div>
+    <div id="eventList"></div>
+  </div>
+
+  <div class="subX" id="subX-watch">
+    <div class="card">
+      <div class="section-title">Хотим посмотреть / прочитать</div>
+      <div class="section-sub">Фильмы, сериалы, книги — общий список на потом. Отметьте галочкой, когда посмотрели/прочли — можно сразу оставить отзыв</div>
+      <input type="text" id="watchText" placeholder="Название">
+      <div class="field-gap"></div>
+      <select id="watchType">
+        <option value="🎬">Фильм</option>
+        <option value="📺">Сериал</option>
+        <option value="📖">Книга</option>
+      </select>
+      <div class="field-gap"></div>
+      <input type="text" id="watchBy" placeholder="Ваше имя">
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addWatch()">Добавить в список</button>
+    </div>
+    <div class="card" id="watchCard" style="display:none;">
+      <div id="watchList"></div>
+    </div>
+  </div>
+
+  <div class="subX" id="subX-qbank">
+    <div class="card">
+      <div class="section-title">Копилка вопросов</div>
+      <div class="section-sub" id="qbankCount">—</div>
+      <input type="text" id="newQuestionText" placeholder="Придумайте вопрос дня">
+      <div class="field-gap"></div>
+      <button class="btn btn-primary" onclick="addQuestionToBank()">Добавить (анонимно)</button>
+    </div>
+    <div id="qbankList"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-item active" data-v="home" onclick="go('home')"><span class="nic">🏠</span>Главная</button>
+  <button class="nav-item" data-v="wishes" onclick="go('wishes')"><span class="nic">💌</span>Пожелания</button>
+  <button class="nav-item" data-v="moments" onclick="go('moments')"><span class="nic">📸</span>Моменты</button>
+  <button class="nav-item" data-v="memories" onclick="go('memories')"><span class="nic">📝</span>Память</button>
+  <button class="nav-item" data-v="capsule" onclick="go('capsule')"><span class="nic">⏳</span>Капсула</button>
+  <button class="nav-item" data-v="dates" onclick="go('dates')"><span class="nic">🎡</span>Свидания</button>
+  <button class="nav-item" data-v="more" onclick="go('more')"><span class="nic">✨</span>Ещё</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ====== FIREBASE — общее хранилище данных для Даши и Дани ======
+   Этот файл использует ТОТ ЖЕ Firebase-проект, что и первое приложение,
+   но отдельную коллекцию (dasha_danya_app), чтобы данные не смешивались.
+   В Firestore → Rules нужно добавить правило для новой коллекции —
+   см. инструкцию в чате с Claude.
+====================================================================== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  initializeFirestore, doc, setDoc, getDoc, deleteDoc, collection, query, where,
+  getDocs, documentId
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJVk3XSOE0XoLauH_ySmgjV5pa5cgIhqQ",
+  authDomain: "family-app-b98f3.firebaseapp.com",
+  projectId: "family-app-b98f3",
+  storageBucket: "family-app-b98f3.firebasestorage.app",
+  messagingSenderId: "521159555029",
+  appId: "1:521159555029:web:81854b71dcf07e8cebaf5c"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = initializeFirestore(fbApp, {
+  experimentalAutoDetectLongPolling: true,
+  useFetchStreams: false
+});
+const COLLECTION = "dasha_danya_app"; // отдельная коллекция — данные не пересекаются с первым приложением
+
+/* ====== SETTINGS — поменяйте здесь имена и дату старта семьи ====== */
+const SETTINGS = {
+  names: "Даша & Даня",
+  monogram: "Д ♥ Д",
+  startISO: "2026-08-14T12:00:00" // ПОКА ПЛЕЙСХОЛДЕР — поменяйте на настоящую дату и время начала семьи
+};
+/* =================================================================== */
+
+const LEAVES = ['🌿','🍃','🌸','🌷','🌼'];
+const LEVELS = [
+  {days:0,    icon:"🌱", label:"Старт",        title:"Свежеиспечённые"},
+  {days:7,    icon:"🤝", label:"Неделя",       title:"Притёрлись"},
+  {days:30,   icon:"🏡", label:"Месяц",        title:"Обжились"},
+  {days:100,  icon:"💯", label:"100 дней",     title:"Сотка"},
+  {days:182,  icon:"🌗", label:"Полгода",      title:"На полпути к году"},
+  {days:365,  icon:"🎂", label:"Год",          title:"Первый год позади"},
+  {days:500,  icon:"🛠️", label:"500 дней",     title:"Бывалые"},
+  {days:730,  icon:"🔥", label:"2 года",       title:"Два года в огне"},
+  {days:1000, icon:"🚀", label:"1000 дней",    title:"Тысяча дней вместе"},
+  {days:1825, icon:"👑", label:"5 лет",        title:"Легенды быта"}
+];
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+function go(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active', el.dataset.v===v));
+}
+
+function switchSub(s){
+  document.querySelectorAll('.tab2').forEach(el=>el.classList.toggle('active', el.dataset.s===s));
+  document.getElementById('sub-cap').classList.toggle('active', s==='cap');
+  document.getElementById('sub-buck').classList.toggle('active', s==='buck');
+}
+
+/* ---------- Live counter (counts UP since start) ---------- */
+function renderCounter(){
+  const start = new Date(SETTINGS.startISO).getTime();
+  const now = Date.now();
+  let diff = now - start;
+  const box = document.getElementById('countdown');
+  if(diff < 0){
+    diff = Math.abs(diff);
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor(diff%86400000/3600000);
+    const m = Math.floor(diff%3600000/60000);
+    box.innerHTML = `<div class="cd-box"><div class="cd-num">${d}</div><div class="cd-label">дней до старта</div></div>`;
+    document.querySelector('.counter-label').textContent = 'До начала осталось';
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor(diff%86400000/3600000);
+  const m = Math.floor(diff%3600000/60000);
+  const s = Math.floor(diff%60000/1000);
+  const items = [[d,'дней'],[h,'часов'],[m,'минут'],[s,'секунд']];
+  box.innerHTML = items.map(([n,l])=>`<div class="cd-box"><div class="cd-num">${n}</div><div class="cd-label">${l}</div></div>`).join('');
+  renderLevels(d);
+}
+renderCounter();
+setInterval(renderCounter, 1000);
+
+function renderLevels(daysElapsed){
+  let currentIdx = 0;
+  for(let i=0;i<LEVELS.length;i++){
+    if(LEVELS[i].days <= daysElapsed) currentIdx = i;
+  }
+  const current = LEVELS[currentIdx];
+  const next = LEVELS[currentIdx+1];
+
+  document.getElementById('levelIcon').textContent = current.icon;
+  document.getElementById('levelNum').textContent = currentIdx+1;
+  document.getElementById('levelTitle').textContent = current.title;
+
+  if(!next){
+    document.getElementById('xpFill').style.width = '100%';
+    document.getElementById('xpTxt').textContent = `Максимальный уровень разблокирован 🏆`;
+  } else {
+    const span = next.days - current.days;
+    const progressed = daysElapsed - current.days;
+    const pct = Math.min(100, Math.max(0, (progressed/span)*100));
+    document.getElementById('xpFill').style.width = pct+'%';
+    document.getElementById('xpTxt').textContent = `До уровня «${next.title}» — ${next.days - daysElapsed} дн.`;
+  }
+
+  document.getElementById('levelStrip').innerHTML = LEVELS.map((lv,i)=>{
+    const done = daysElapsed >= lv.days;
+    const isCurrent = i===currentIdx;
+    return `<div class="level-node ${done?'done':''} ${isCurrent?'current':''}">
+      <div class="dot">${lv.icon}</div>
+      <div class="lv-label">${lv.label}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- Storage helpers (Firebase Firestore, общее для всех) ---------- */
+async function safeGet(key, shared){
+  try{
+    const snap = await getDoc(doc(db, COLLECTION, key));
+    return snap.exists() ? snap.data().value : null;
+  }catch(e){ console.error('safeGet', e); return null; }
+}
+async function safeSet(key, value, shared){
+  try{
+    await setDoc(doc(db, COLLECTION, key), { value, updatedAt: Date.now() });
+    return true;
+  }catch(e){ console.error('safeSet', e); return false; }
+}
+async function safeList(prefix, shared){
+  try{
+    const q = query(
+      collection(db, COLLECTION),
+      where(documentId(), '>=', prefix),
+      where(documentId(), '<', prefix + '\uf8ff')
+    );
+    const snaps = await getDocs(q);
+    return snaps.docs.map(d => d.id);
+  }catch(e){ console.error('safeList', e); return []; }
+}
+async function safeDelete(key){
+  try{ await deleteDoc(doc(db, COLLECTION, key)); return true; }catch(e){ console.error('safeDelete', e); return false; }
+}
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+function fmtDate(ts){
+  return new Date(ts).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+
+/* ---------- Edit / delete / comments (общие для всех разделов) ---------- */
+function keyType(key){ return key.split(':')[0]; }
+
+function renderActions(key, opts={}){
+  const editable = opts.editable !== false;
+  return `
+    <div class="item-actions">
+      ${editable ? `<button class="act-btn" onclick="editItem('${key}')">✏️ Изменить</button>` : ''}
+      <button class="act-btn" onclick="removeItem('${key}')">🗑 Удалить</button>
+    </div>`;
+}
+
+async function loadCommentsFor(parentKey){
+  const keys = await safeList('comment:'+parentKey+':', true);
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>a.ts-b.ts);
+  return items;
+}
+
+function renderComments(key, comments){
+  return `
+    <div class="comments-block">
+      ${comments.map(c=>`
+        <div class="comment-item">
+          <span class="comment-who">${escapeHtml(c.name)}:</span>
+          <span class="comment-txt">${escapeHtml(c.text)}</span>
+          <button class="comment-del" onclick="removeComment('${c.key}','${key}')">✕</button>
+        </div>`).join('')}
+      <div class="comment-add">
+        <input type="text" id="cn-${key}" placeholder="Ваше имя">
+        <div class="comment-row2">
+          <input type="text" id="ct-${key}" placeholder="Комментарий...">
+          <button class="comment-send" onclick="addComment('${key}')">➤</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+const RELOAD = {
+  wish: ()=>loadWishes(),
+  moment: ()=>loadMoments(),
+  memory: ()=>loadMemories(),
+  capsule: ()=>loadCapsules(),
+  bucket: ()=>loadBucket(),
+  gratitude: ()=>loadGratitude(),
+  event: ()=>loadEvents(),
+  watch: ()=>loadWatch(),
+  answer: ()=>loadAnswers(),
+  qbank: ()=>loadQuestionBank()
+};
+async function reloadFor(key){
+  const fn = RELOAD[keyType(key)];
+  if(fn) await fn();
+  loadAchievements();
+  loadTimeline();
+}
+
+async function removeItem(key){
+  if(!confirm('Удалить это насовсем?')) return;
+  await safeDelete(key);
+  const commentKeys = await safeList('comment:'+key+':', true);
+  for(const ck of commentKeys){ await safeDelete(ck); }
+  toast('Удалено');
+  reloadFor(key);
+}
+
+async function removeComment(commentKey, parentKey){
+  await safeDelete(commentKey);
+  reloadFor(parentKey);
+}
+
+async function addComment(parentKey){
+  const nameEl = document.getElementById('cn-'+parentKey);
+  const textEl = document.getElementById('ct-'+parentKey);
+  const name = nameEl.value.trim() || 'Аноним';
+  const text = textEl.value.trim();
+  if(!text){ toast('Введите текст комментария'); return; }
+  const key = 'comment:'+parentKey+':'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, text, ts:Date.now()}), true);
+  if(ok) reloadFor(parentKey); else toast('Не удалось отправить комментарий');
+}
+
+async function editItem(key){
+  const t = keyType(key);
+  const raw = await safeGet(key, true);
+  if(!raw){ toast('Не найдено'); return; }
+  const obj = JSON.parse(raw);
+  if(t==='wish' || t==='memory' || t==='capsule' || t==='bucket' || t==='gratitude' || t==='watch' || t==='answer' || t==='qbank'){
+    const label = t==='capsule' ? 'Изменить текст письма:' : t==='bucket' ? 'Изменить мечту:' : t==='watch' ? 'Изменить название:' : t==='qbank' ? 'Изменить вопрос:' : 'Изменить текст:';
+    const newText = prompt(label, obj.text);
+    if(newText===null || !newText.trim()) return;
+    obj.text = newText.trim();
+    obj.edited = true;
+  } else if(t==='moment'){
+    const newCap = prompt('Изменить подпись:', obj.cap||'');
+    if(newCap===null) return;
+    obj.cap = newCap.trim();
+    obj.edited = true;
+  } else if(t==='event'){
+    const newLabel = prompt('Изменить название даты:', obj.label);
+    if(newLabel===null || !newLabel.trim()) return;
+    obj.label = newLabel.trim();
+    obj.edited = true;
+  } else { return; }
+  const ok = await safeSet(key, JSON.stringify(obj), true);
+  if(ok){ toast('Изменено'); reloadFor(key); } else toast('Не удалось сохранить');
+}
+
+/* ---------- Wishes (tree) ---------- */
+function renderTree(count){
+  const t = document.getElementById('tree');
+  const n = Math.min(count, 30);
+  t.innerHTML = Array.from({length:n}, (_,i)=>`<span style="font-size:${13+(i%3)*3}px;">${LEAVES[i%LEAVES.length]}</span>`).join('');
+}
+
+async function loadWishes(){
+  const listEl = document.getElementById('wishList');
+  const keys = await safeList('wish:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Пока пусто — станьте первым 🌱</div>'; renderTree(0); return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>b.ts-a.ts);
+  renderTree(items.length);
+  const parts = [];
+  for(const w of items){
+    const comments = await loadCommentsFor(w.key);
+    parts.push(`
+    <div class="feed-card">
+      <div class="who">${escapeHtml(w.name)}${w.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+      <div class="txt">${escapeHtml(w.text)}</div>
+      <div class="when">${fmtDate(w.ts)}</div>
+      ${renderActions(w.key)}
+      ${renderComments(w.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+
+async function addWish(){
+  const name = document.getElementById('wishName').value.trim();
+  const text = document.getElementById('wishText').value.trim();
+  if(!name || !text){ toast('Заполните имя и текст'); return; }
+  const key = 'wish:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, text, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('wishName').value='';
+    document.getElementById('wishText').value='';
+    toast('Спасибо! 🌸');
+    loadWishes();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Moments ---------- */
+let pendingImage = null;
+
+function onFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const maxW = 700;
+      const scale = Math.min(1, maxW/img.width);
+      canvas.width = img.width*scale;
+      canvas.height = img.height*scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      pendingImage = canvas.toDataURL('image/jpeg', 0.6);
+      document.getElementById('previewImg').src = pendingImage;
+      document.getElementById('previewWrap').style.display='block';
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearPreview(){
+  pendingImage = null;
+  document.getElementById('fileInput').value = '';
+  document.getElementById('previewWrap').style.display='none';
+}
+async function addMoment(){
+  const name = document.getElementById('momentName').value.trim();
+  const cap = document.getElementById('momentCap').value.trim();
+  if(!pendingImage){ toast('Выберите фото'); return; }
+  if(!name){ toast('Укажите имя'); return; }
+  const key = 'moment:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, cap, img:pendingImage, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('momentName').value='';
+    document.getElementById('momentCap').value='';
+    clearPreview();
+    toast('Фото опубликовано 📸');
+    loadMoments();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось загрузить — фото слишком тяжёлое?');
+}
+async function loadMoments(){
+  const listEl = document.getElementById('momentList');
+  const keys = await safeList('moment:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Ещё нет фото — будьте первым 📷</div>'; return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>b.ts-a.ts);
+  const parts = [];
+  for(const m of items){
+    const comments = await loadCommentsFor(m.key);
+    parts.push(`
+    <div class="moment-card">
+      <img src="${m.img}">
+      <div class="moment-meta">
+        <div class="who">${escapeHtml(m.name)}${m.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+        ${m.cap ? `<div class="cap">${escapeHtml(m.cap)}</div>` : ''}
+        <div class="when">${fmtDate(m.ts)}</div>
+        ${renderActions(m.key)}
+        ${renderComments(m.key, comments)}
+      </div>
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+
+/* ---------- Memories ---------- */
+let selectedMood = '🥹';
+document.getElementById('moodRow').addEventListener('click', e=>{
+  const opt = e.target.closest('.mood-opt');
+  if(!opt) return;
+  document.querySelectorAll('.mood-opt').forEach(el=>el.classList.remove('sel'));
+  opt.classList.add('sel');
+  selectedMood = opt.dataset.m;
+});
+document.querySelector('.mood-opt[data-m="🥹"]').classList.add('sel');
+
+async function loadMemories(){
+  const listEl = document.getElementById('memList');
+  const keys = await safeList('memory:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Летопись пока пуста — начните её 📝</div>'; return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>b.ts-a.ts);
+  const parts = [];
+  for(const m of items){
+    const comments = await loadCommentsFor(m.key);
+    parts.push(`
+    <div class="feed-card">
+      <div class="who">${m.mood} ${escapeHtml(m.name)}${m.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+      <div class="txt">${escapeHtml(m.text)}</div>
+      <div class="when">${fmtDate(m.ts)}</div>
+      ${renderActions(m.key)}
+      ${renderComments(m.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addMemory(){
+  const name = document.getElementById('memName').value.trim();
+  const text = document.getElementById('memText').value.trim();
+  if(!name || !text){ toast('Заполните имя и текст'); return; }
+  const key = 'memory:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, text, mood:selectedMood, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('memName').value='';
+    document.getElementById('memText').value='';
+    toast('Записано в летопись 📝');
+    loadMemories();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Time capsule ---------- */
+async function loadCapsules(){
+  const listEl = document.getElementById('capsuleList');
+  const keys = await safeList('capsule:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Пока ни одного письма — напишите первое ⏳</div>'; return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>new Date(a.unlock)-new Date(b.unlock));
+  const now = Date.now();
+  const parts = [];
+  for(const c of items){
+    const unlockTs = new Date(c.unlock).getTime();
+    const locked = now < unlockTs;
+    if(locked){
+      const daysLeft = Math.ceil((unlockTs-now)/86400000);
+      parts.push(`<div class="capsule-card locked">
+        <div class="capsule-lock">🔒 Письмо от ${escapeHtml(c.name)} — откроется через ${daysLeft} дн. (${new Date(c.unlock).toLocaleDateString('ru-RU')})</div>
+        ${renderActions(c.key, {editable:false})}
+      </div>`);
+    } else {
+      const comments = await loadCommentsFor(c.key);
+      parts.push(`<div class="capsule-card">
+        <div class="who">💌 ${escapeHtml(c.name)}${c.edited?' <span class="edited-tag">(ред.)</span>':''} <span style="font-weight:400;opacity:0.5;">· открыто</span></div>
+        <div class="txt">${escapeHtml(c.text)}</div>
+        <div class="when">${fmtDate(c.ts)}</div>
+        ${renderActions(c.key)}
+        ${renderComments(c.key, comments)}
+      </div>`);
+    }
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addCapsule(){
+  const name = document.getElementById('capName').value.trim();
+  const text = document.getElementById('capText').value.trim();
+  const date = document.getElementById('capDate').value;
+  if(!name || !text || !date){ toast('Заполните все поля'); return; }
+  const key = 'capsule:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, text, unlock:date, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('capName').value='';
+    document.getElementById('capText').value='';
+    document.getElementById('capDate').value='';
+    toast('Письмо запечатано ⏳');
+    loadCapsules();
+    loadAchievements();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Bucket list ---------- */
+async function loadBucket(){
+  const wrap = document.getElementById('bucketCard');
+  const listEl = document.getElementById('bucketList');
+  const keys = await safeList('bucket:', true);
+  if(!keys.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>a.ts-b.ts);
+  const parts = [];
+  for(const b of items){
+    const comments = await loadCommentsFor(b.key);
+    parts.push(`
+    <div class="bucket-item-wrap">
+      <div class="bucket-item">
+        <div class="bucket-check ${b.done?'done':''}" onclick="toggleBucket('${b.key}')">${b.done?'✓':''}</div>
+        <div style="flex:1;">
+          <div class="bucket-txt ${b.done?'done':''}">${escapeHtml(b.text)}${b.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+          <div class="bucket-by">добавил(а) ${escapeHtml(b.by)}</div>
+        </div>
+        <div class="bucket-actions">
+          <button class="act-btn-sm" onclick="editItem('${b.key}')">✏️</button>
+          <button class="act-btn-sm" onclick="removeItem('${b.key}')">🗑</button>
+        </div>
+      </div>
+      ${renderComments(b.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addBucket(){
+  const text = document.getElementById('bucketText').value.trim();
+  const by = document.getElementById('bucketBy').value.trim() || 'аноним';
+  if(!text){ toast('Опишите мечту'); return; }
+  const key = 'bucket:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({text, by, done:false, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('bucketText').value='';
+    document.getElementById('bucketBy').value='';
+    toast('Добавлено в список мечт ✨');
+    loadBucket();
+    loadAchievements();
+  } else toast('Не удалось сохранить');
+}
+async function toggleBucket(key){
+  const v = await safeGet(key, true);
+  if(!v) return;
+  const obj = JSON.parse(v);
+  obj.done = !obj.done;
+  await safeSet(key, JSON.stringify(obj), true);
+  loadBucket();
+  loadAchievements();
+}
+
+/* ---------- Gratitude jar ---------- */
+async function loadGratitude(){
+  const listEl = document.getElementById('gratitudeList');
+  const countEl = document.getElementById('gratitudeCount');
+  const keys = await safeList('gratitude:', true);
+  if(!keys.length){
+    listEl.innerHTML = '<div class="empty">Банка пуста — положите первую благодарность 🙏</div>';
+    if(countEl) countEl.textContent = 'Пока пусто';
+    return;
+  }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>b.ts-a.ts);
+  if(countEl) countEl.textContent = `Записей в банке: ${items.length} 🙏`;
+  const parts = [];
+  for(const g of items){
+    const comments = await loadCommentsFor(g.key);
+    parts.push(`
+    <div class="feed-card">
+      <div class="who">${escapeHtml(g.name)}${g.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+      <div class="txt">${escapeHtml(g.text)}</div>
+      <div class="when">${fmtDate(g.ts)}</div>
+      ${renderActions(g.key)}
+      ${renderComments(g.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addGratitude(){
+  const name = document.getElementById('gratName').value.trim();
+  const text = document.getElementById('gratText').value.trim();
+  if(!name || !text){ toast('Заполните имя и текст'); return; }
+  const key = 'gratitude:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({name, text, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('gratName').value='';
+    document.getElementById('gratText').value='';
+    toast('Положено в банку 🙏');
+    loadGratitude();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Date wheel ---------- */
+const WHEEL_COLORS = ['#B8863F','#7C8A6E','#E9C9C0','#DCE2D2','#2E1F2E'];
+let allIdeas = [];
+let wheelIdeas = [];
+let wheelRotation = 0;
+let spinning = false;
+let openDoneFormKey = null;
+let pendingDatePhoto = null;
+
+async function loadIdeas(){
+  const keys = await safeList('idea:', true);
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>a.ts-b.ts);
+  allIdeas = items;
+  wheelIdeas = items.filter(i=>!i.done);
+  renderWheel();
+  renderIdeaList();
+  renderDateArchive();
+}
+function renderWheel(){
+  const wheelEl = document.getElementById('wheel');
+  if(!wheelEl) return;
+  if(!wheelIdeas.length){ wheelEl.style.background = 'var(--sage-light)'; return; }
+  const n = wheelIdeas.length;
+  const slice = 360/n;
+  const stops = wheelIdeas.map((it,i)=>{
+    const c = WHEEL_COLORS[i%WHEEL_COLORS.length];
+    return `${c} ${i*slice}deg ${(i+1)*slice}deg`;
+  }).join(', ');
+  wheelEl.style.background = `conic-gradient(${stops})`;
+}
+function renderIdeaList(){
+  const listEl = document.getElementById('ideaList');
+  if(!listEl) return;
+  if(!wheelIdeas.length){ listEl.innerHTML = '<div class="empty">Добавьте пару идей, чтобы завертеть колесо 🎡</div>'; return; }
+  listEl.innerHTML = wheelIdeas.map((it,i)=>{
+    const isOpen = openDoneFormKey === it.key;
+    return `
+    <div class="idea-item-wrap">
+      <div class="idea-item">
+        <span class="idea-dot" style="background:${WHEEL_COLORS[i%WHEEL_COLORS.length]}"></span>
+        <span class="idea-txt">${escapeHtml(it.text)}</span>
+        <button class="act-btn-sm" onclick="toggleDoneForm('${it.key}')" title="Уже было">✅</button>
+        <button class="act-btn-sm" onclick="removeIdea('${it.key}')">🗑</button>
+      </div>
+      ${isOpen ? `
+      <div class="done-form">
+        <div class="section-sub" style="margin:8px 0 6px;">Как прошло свидание?</div>
+        <textarea id="dateNoteInput" rows="2" placeholder="Куда ходили, что делали..."></textarea>
+        <div class="field-gap"></div>
+        <div class="preview-wrap" id="dpPreviewWrap" style="display:none;">
+          <img id="dpPreview" src="">
+          <button class="rm" onclick="clearDatePhoto()">✕</button>
+        </div>
+        <label class="file-btn">
+          <span>📷</span><span>Прикрепить фото</span>
+          <input type="file" accept="image/*" onchange="onDateFile(event)">
+        </label>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="saveDateDone('${it.key}')">Готово</button>
+          <button class="btn btn-outline" style="flex:1;" onclick="toggleDoneForm('${it.key}')">Отмена</button>
+        </div>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+function toggleDoneForm(key){
+  openDoneFormKey = (openDoneFormKey === key) ? null : key;
+  pendingDatePhoto = null;
+  renderIdeaList();
+}
+function onDateFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const maxW = 700;
+      const scale = Math.min(1, maxW/img.width);
+      canvas.width = img.width*scale;
+      canvas.height = img.height*scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      pendingDatePhoto = canvas.toDataURL('image/jpeg', 0.6);
+      const prev = document.getElementById('dpPreview');
+      const wrap = document.getElementById('dpPreviewWrap');
+      if(prev && wrap){ prev.src = pendingDatePhoto; wrap.style.display='block'; }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function clearDatePhoto(){
+  pendingDatePhoto = null;
+  const wrap = document.getElementById('dpPreviewWrap');
+  if(wrap) wrap.style.display='none';
+}
+async function saveDateDone(key){
+  const noteEl = document.getElementById('dateNoteInput');
+  const note = noteEl ? noteEl.value.trim() : '';
+  const obj0 = allIdeas.find(i=>i.key===key);
+  if(!obj0) return;
+  const updated = {text:obj0.text, ts:obj0.ts, done:true, note, doneTs:Date.now()};
+  if(pendingDatePhoto) updated.photo = pendingDatePhoto;
+  const ok = await safeSet(key, JSON.stringify(updated), true);
+  if(ok){
+    toast('Свидание отмечено, колесо обновлено 💛');
+    openDoneFormKey = null;
+    pendingDatePhoto = null;
+    loadIdeas();
+    loadAchievements();
+    loadStats();
+    loadTimeline();
+  } else toast('Не удалось сохранить — фото слишком тяжёлое?');
+}
+function renderDateArchive(){
+  const listEl = document.getElementById('dateArchiveList');
+  if(!listEl) return;
+  const past = allIdeas.filter(i=>i.done).sort((a,b)=>(b.doneTs||0)-(a.doneTs||0));
+  if(!past.length){ listEl.innerHTML = '<div class="empty">Свершившихся свиданий пока нет — крутите колесо 🎡</div>'; return; }
+  listEl.innerHTML = past.map(d=>`
+    <div class="moment-card">
+      ${d.photo ? `<img src="${d.photo}">` : ''}
+      <div class="moment-meta">
+        <div class="who">🎡 ${escapeHtml(d.text)}</div>
+        ${d.note ? `<div class="cap">${escapeHtml(d.note)}</div>` : ''}
+        <div class="when">${fmtDate(d.doneTs || d.ts)}</div>
+        <div class="item-actions">
+          <button class="act-btn" onclick="editDateNote('${d.key}')">✏️ Изменить</button>
+          <button class="act-btn" onclick="removeIdea('${d.key}')">🗑 Удалить</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+async function editDateNote(key){
+  const obj = allIdeas.find(i=>i.key===key);
+  if(!obj) return;
+  const newNote = prompt('Изменить заметку о свидании:', obj.note||'');
+  if(newNote===null) return;
+  const updated = {text:obj.text, ts:obj.ts, done:obj.done, note:newNote.trim(), doneTs:obj.doneTs};
+  if(obj.photo) updated.photo = obj.photo;
+  const ok = await safeSet(key, JSON.stringify(updated), true);
+  if(ok){ toast('Изменено'); loadIdeas(); } else toast('Не удалось сохранить');
+}
+async function addIdea(){
+  const text = document.getElementById('ideaText').value.trim();
+  if(!text){ toast('Впишите идею'); return; }
+  const key = 'idea:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({text, ts:Date.now(), done:false}), true);
+  if(ok){ document.getElementById('ideaText').value=''; toast('Добавлено в колесо 🎡'); loadIdeas(); loadAchievements(); }
+  else toast('Не удалось сохранить');
+}
+async function removeIdea(key){
+  await safeDelete(key);
+  loadIdeas();
+}
+function spinWheel(){
+  if(spinning) return;
+  if(wheelIdeas.length < 2){ toast('Добавьте хотя бы 2 идеи'); return; }
+  spinning = true;
+  const n = wheelIdeas.length;
+  const slice = 360/n;
+  const pickedIndex = Math.floor(Math.random()*n);
+  const jitter = (Math.random()*0.6 - 0.3) * slice;
+  const targetAngle = pickedIndex*slice + slice/2 + jitter;
+  const desiredMod = ((360 - targetAngle) % 360 + 360) % 360;
+  const currentMod = ((wheelRotation % 360) + 360) % 360;
+  let delta = desiredMod - currentMod;
+  if(delta <= 0) delta += 360;
+  const spins = 5 + Math.floor(Math.random()*3);
+  wheelRotation += delta + spins*360;
+  const wheelEl = document.getElementById('wheel');
+  wheelEl.style.transform = `rotate(${wheelRotation}deg)`;
+  document.getElementById('wheelResult').textContent = '';
+  setTimeout(()=>{
+    document.getElementById('wheelResult').textContent = '🎉 '+wheelIdeas[pickedIndex].text;
+    spinning = false;
+  }, 3300);
+}
+
+/* ---------- Achievements & stats ---------- */
+const ACHIEVEMENTS = [
+  {icon:'🌱', label:'Первое пожелание', check:c=>c.wish>=1},
+  {icon:'💌', label:'10 пожеланий', check:c=>c.wish>=10},
+  {icon:'💯', label:'100 пожеланий', check:c=>c.wish>=100},
+  {icon:'📸', label:'Первое фото', check:c=>c.moment>=1},
+  {icon:'🖼️', label:'25 фото', check:c=>c.moment>=25},
+  {icon:'📝', label:'Первая заметка', check:c=>c.memory>=1},
+  {icon:'📚', label:'25 заметок', check:c=>c.memory>=25},
+  {icon:'⏳', label:'Капсула времени', check:c=>c.capsule>=1},
+  {icon:'✅', label:'Мечта сбылась', check:c=>c.bucketDone>=1},
+  {icon:'🙏', label:'Банка благодарности', check:c=>c.gratitude>=1},
+  {icon:'🍯', label:'10 в банке благодарности', check:c=>c.gratitude>=10},
+  {icon:'💬', label:'Первый комментарий', check:c=>c.comment>=1},
+  {icon:'🗣️', label:'10 комментариев', check:c=>c.comment>=10},
+  {icon:'🎡', label:'Идея для колеса', check:c=>c.idea>=1},
+  {icon:'🎉', label:'Первое свидание готово', check:c=>c.datesDone>=1},
+  {icon:'🌆', label:'5 свиданий позади', check:c=>c.datesDone>=5},
+  {icon:'📷', label:'Фото со свидания', check:c=>c.dateWithPhoto>=1},
+  {icon:'🌟', label:'50 моментов вместе', check:c=>c.totalActivity>=50},
+  {icon:'🗓️', label:'Добавили важную дату', check:c=>c.event>=1},
+  {icon:'🎬', label:'Список для просмотра начат', check:c=>c.watch>=1},
+  {icon:'💭', label:'Ответили на вопрос дня', check:c=>c.answer>=1}
+];
+
+async function computeCounts(){
+  const [wishKeys, momentKeys, memoryKeys, capsuleKeys, bucketKeys, gratitudeKeys, commentKeys, ideaKeys, eventKeys, watchKeys, answerKeys] = await Promise.all([
+    safeList('wish:', true),
+    safeList('moment:', true),
+    safeList('memory:', true),
+    safeList('capsule:', true),
+    safeList('bucket:', true),
+    safeList('gratitude:', true),
+    safeList('comment:', true),
+    safeList('idea:', true),
+    safeList('event:', true),
+    safeList('watch:', true),
+    safeList('answer:', true)
+  ]);
+  let bucketDone = 0;
+  for(const k of bucketKeys){ const v = await safeGet(k, true); if(v){ try{ if(JSON.parse(v).done) bucketDone++; }catch(e){} } }
+  const moodCounts = {};
+  for(const k of memoryKeys){ const v = await safeGet(k, true); if(v){ try{ const m = JSON.parse(v).mood; moodCounts[m] = (moodCounts[m]||0)+1; }catch(e){} } }
+  let topMood = null, topMoodCount = 0;
+  for(const m in moodCounts){ if(moodCounts[m] > topMoodCount){ topMood = m; topMoodCount = moodCounts[m]; } }
+  let datesDone = 0, dateWithPhoto = 0;
+  for(const k of ideaKeys){ const v = await safeGet(k, true); if(v){ try{ const d = JSON.parse(v); if(d.done){ datesDone++; if(d.photo) dateWithPhoto++; } }catch(e){} } }
+  const totalActivity = wishKeys.length + momentKeys.length + memoryKeys.length + gratitudeKeys.length + datesDone;
+  return {
+    wish: wishKeys.length, moment: momentKeys.length, memory: memoryKeys.length,
+    capsule: capsuleKeys.length, bucket: bucketKeys.length, bucketDone,
+    gratitude: gratitudeKeys.length, comment: commentKeys.length, idea: ideaKeys.length,
+    event: eventKeys.length, watch: watchKeys.length, answer: answerKeys.length,
+    datesDone, dateWithPhoto, totalActivity, topMood
+  };
+}
+
+async function loadAchievements(){
+  const grid = document.getElementById('achGrid');
+  if(!grid) return;
+  const c = await computeCounts();
+  grid.innerHTML = ACHIEVEMENTS.map(a=>{
+    const unlocked = a.check(c);
+    return `<div class="ach-badge ${unlocked?'unlocked':''}">
+      <div class="ach-icon">${unlocked ? a.icon : '🔒'}</div>
+      <div class="ach-label">${a.label}</div>
+    </div>`;
+  }).join('');
+}
+
+async function loadStats(){
+  const grid = document.getElementById('statsGrid');
+  if(!grid) return;
+  const c = await computeCounts();
+  const stats = [
+    {num:c.wish, label:'Пожеланий'},
+    {num:c.moment, label:'Фото-моментов'},
+    {num:c.memory, label:'Заметок в летописи'},
+    {num:c.comment, label:'Комментариев'},
+    {num:`${c.bucketDone}/${c.bucket}`, label:'Мечт сбылось'},
+    {num:c.datesDone, label:'Свиданий позади'},
+    {num:c.topMood || '—', label:'Частое настроение'}
+  ];
+  grid.innerHTML = stats.map(s=>`
+    <div class="stat-box">
+      <div class="stat-num">${s.num}</div>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+}
+
+/* ---------- Important dates calendar ---------- */
+function nextOccurrence(dateStr, yearly){
+  const target = new Date(dateStr+'T00:00:00');
+  const now = new Date(); now.setHours(0,0,0,0);
+  if(!yearly) return target;
+  let next = new Date(now.getFullYear(), target.getMonth(), target.getDate());
+  if(next < now){ next = new Date(now.getFullYear()+1, target.getMonth(), target.getDate()); }
+  return next;
+}
+async function loadEvents(){
+  const listEl = document.getElementById('eventList');
+  if(!listEl) return;
+  const keys = await safeList('event:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Пока нет ни одной даты — добавьте первую 🗓️</div>'; return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  const now = new Date(); now.setHours(0,0,0,0);
+  const withNext = items.map(it=>{
+    const yearly = it.yearly !== false;
+    const next = nextOccurrence(it.date, yearly);
+    const days = Math.round((next - now)/86400000);
+    return {...it, yearly, nextDate: next, daysLeft: days};
+  });
+  withNext.sort((a,b)=>a.daysLeft-b.daysLeft);
+  const parts = [];
+  for(const e of withNext){
+    const comments = await loadCommentsFor(e.key);
+    const when = e.daysLeft===0 ? 'Сегодня! 🎉' : e.daysLeft<0 ? `Было ${Math.abs(e.daysLeft)} дн. назад` : `Через ${e.daysLeft} дн.`;
+    parts.push(`
+    <div class="feed-card">
+      <div class="who">${e.yearly?'🎂':'🗓️'} ${escapeHtml(e.label)}${e.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+      <div class="txt">${when} · ${e.nextDate.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</div>
+      ${renderActions(e.key)}
+      ${renderComments(e.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addEvent(){
+  const label = document.getElementById('eventLabel').value.trim();
+  const date = document.getElementById('eventDate').value;
+  const yearly = document.getElementById('eventYearly').value === 'yes';
+  if(!label || !date){ toast('Заполните название и дату'); return; }
+  const key = 'event:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({label, date, yearly, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('eventLabel').value='';
+    document.getElementById('eventDate').value='';
+    toast('Дата добавлена 🗓️');
+    loadEvents();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Watch / read together ---------- */
+async function loadWatch(){
+  const wrap = document.getElementById('watchCard');
+  const listEl = document.getElementById('watchList');
+  if(!listEl) return;
+  const keys = await safeList('watch:', true);
+  if(!keys.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>a.ts-b.ts);
+  const parts = [];
+  for(const w of items){
+    const comments = await loadCommentsFor(w.key);
+    parts.push(`
+    <div class="bucket-item-wrap">
+      <div class="bucket-item">
+        <div class="bucket-check ${w.done?'done':''}" onclick="toggleWatch('${w.key}')">${w.done?'✓':''}</div>
+        <div style="flex:1;">
+          <div class="bucket-txt ${w.done?'done':''}">${w.type||'🎬'} ${escapeHtml(w.text)}${w.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+          <div class="bucket-by">добавил(а) ${escapeHtml(w.by)}</div>
+          ${w.done && w.review ? `<div class="watch-review">💬 ${escapeHtml(w.review)}</div>` : ''}
+        </div>
+        <div class="bucket-actions">
+          ${w.done ? `<button class="act-btn-sm" onclick="editWatchReview('${w.key}')" title="Отзыв">💬</button>` : ''}
+          <button class="act-btn-sm" onclick="editItem('${w.key}')">✏️</button>
+          <button class="act-btn-sm" onclick="removeItem('${w.key}')">🗑</button>
+        </div>
+      </div>
+      ${renderComments(w.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addWatch(){
+  const text = document.getElementById('watchText').value.trim();
+  const type = document.getElementById('watchType').value;
+  const by = document.getElementById('watchBy').value.trim() || 'аноним';
+  if(!text){ toast('Впишите название'); return; }
+  const key = 'watch:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({text, type, by, done:false, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('watchText').value='';
+    document.getElementById('watchBy').value='';
+    toast('Добавлено в список 🎬');
+    loadWatch();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+async function toggleWatch(key){
+  const v = await safeGet(key, true);
+  if(!v) return;
+  const obj = JSON.parse(v);
+  obj.done = !obj.done;
+  if(obj.done && !obj.review){
+    const review = prompt('Посмотрели/прочитали! Какие впечатления? (необязательно)');
+    if(review !== null && review.trim()) obj.review = review.trim();
+  }
+  await safeSet(key, JSON.stringify(obj), true);
+  loadWatch();
+  loadAchievements();
+}
+async function editWatchReview(key){
+  const raw = await safeGet(key, true);
+  if(!raw) return;
+  const obj = JSON.parse(raw);
+  const review = prompt('Отзыв:', obj.review||'');
+  if(review===null) return;
+  obj.review = review.trim();
+  const ok = await safeSet(key, JSON.stringify(obj), true);
+  if(ok){ toast('Отзыв сохранён 💬'); loadWatch(); } else toast('Не удалось сохранить');
+}
+
+/* ---------- Question of the day ---------- */
+const DEFAULT_QUESTIONS = [
+  'Какой момент этой недели был лучшим?',
+  'Что сегодня тебя рассмешило?',
+  'За что ты благодарен(на) прямо сейчас?',
+  'Какое воспоминание о нас ты бы хотел(а) пережить снова?',
+  'Что было самым вкусным, что ты ел(а) на этой неделе?',
+  'Какая мелочь сделала твой день лучше?',
+  'О чём ты мечтаешь в последнее время?',
+  'Какая песня сейчас крутится у тебя в голове?',
+  'Что нового ты узнал(а) на этой неделе?',
+  'Если бы сегодня был выходной, чем бы вы хотели заняться?',
+  'Что тебя вдохновляет прямо сейчас?',
+  'Какая привычка партнёра тебе особенно нравится?',
+  'О чём ты думал(а), просыпаясь сегодня?',
+  'Куда бы ты хотел(а) поехать в следующий отпуск?',
+  'Что было самым сложным на этой неделе?',
+  'Какое блюдо хочется приготовить вместе?',
+  'Что заставило тебя улыбнуться сегодня?',
+  'Какое твоё детское желание уже сбылось?',
+  'Что бы ты хотел(а) сказать себе год назад?',
+  'Какая традиция в нашей семье тебе особенно дорога?'
+];
+function dayOfYear(d){
+  const start = new Date(d.getFullYear(),0,0);
+  return Math.floor((d - start)/86400000);
+}
+let bankInitDone = false;
+async function ensureQuestionBankReady(){
+  if(bankInitDone) return;
+  bankInitDone = true;
+  // одноразовая миграция старых вопросов из прежней "customq:" копилки
+  const legacyKeys = await safeList('customq:', true);
+  for(const k of legacyKeys){
+    const v = await safeGet(k, true);
+    if(v){
+      try{
+        const obj = JSON.parse(v);
+        const newKey = 'qbank:'+Date.now()+':mig'+Math.random().toString(36).slice(2,7);
+        await safeSet(newKey, JSON.stringify({text:obj.text, ts:obj.ts||Date.now()}), true);
+      }catch(e){}
+    }
+    await safeDelete(k);
+  }
+  // если копилка пуста — заполняем стандартными вопросами
+  const keys = await safeList('qbank:', true);
+  if(keys.length === 0){
+    for(let i=0;i<DEFAULT_QUESTIONS.length;i++){
+      const key = 'qbank:'+Date.now()+':seed'+i+Math.random().toString(36).slice(2,5);
+      await safeSet(key, JSON.stringify({text:DEFAULT_QUESTIONS[i], ts:Date.now()}), true);
+    }
+  }
+}
+async function getQuestionPool(){
+  await ensureQuestionBankReady();
+  const keys = await safeList('qbank:', true);
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>a.ts-b.ts);
+  return items;
+}
+async function todaysQuestion(){
+  const pool = await getQuestionPool();
+  if(!pool.length) return 'Пока нет вопросов в копилке — добавьте первый в разделе «Ещё»';
+  return pool[dayOfYear(new Date()) % pool.length].text;
+}
+async function renderTodayQuestion(){
+  const el = document.getElementById('todayQuestion');
+  if(el) el.textContent = await todaysQuestion();
+}
+async function loadQuestionBank(){
+  const listEl = document.getElementById('qbankList');
+  const countEl = document.getElementById('qbankCount');
+  if(!listEl) return;
+  const pool = await getQuestionPool();
+  if(countEl) countEl.textContent = `Вопросов в копилке: ${pool.length} · вопрос дня меняется сам каждый день`;
+  if(!pool.length){ listEl.innerHTML = '<div class="empty">Копилка пуста</div>'; }
+  else {
+    listEl.innerHTML = pool.map(q=>`
+      <div class="feed-card">
+        <div class="txt">${escapeHtml(q.text)}${q.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+        ${renderActions(q.key)}
+      </div>`).join('');
+  }
+  renderTodayQuestion();
+}
+async function addQuestionToBank(){
+  const text = document.getElementById('newQuestionText').value.trim();
+  if(!text){ toast('Впишите вопрос'); return; }
+  const key = 'qbank:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({text, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('newQuestionText').value='';
+    toast('Добавлено в копилку 💭');
+    loadQuestionBank();
+  } else toast('Не удалось сохранить');
+}
+async function loadAnswers(){
+  await renderTodayQuestion();
+  const listEl = document.getElementById('answerList');
+  if(!listEl) return;
+  const keys = await safeList('answer:', true);
+  if(!keys.length){ listEl.innerHTML = '<div class="empty">Пока никто не ответил — начните первым 💭</div>'; return; }
+  const items = [];
+  for(const k of keys){ const v = await safeGet(k, true); if(v){ try{ items.push({key:k, ...JSON.parse(v)}); }catch(e){} } }
+  items.sort((a,b)=>b.ts-a.ts);
+  const parts = [];
+  for(const a of items){
+    const comments = await loadCommentsFor(a.key);
+    parts.push(`
+    <div class="feed-card">
+      <div class="who">${escapeHtml(a.name)}${a.edited?' <span class="edited-tag">(ред.)</span>':''}</div>
+      <div class="txt" style="opacity:0.55;font-size:12px;margin-bottom:4px;">${escapeHtml(a.question||'')}</div>
+      <div class="txt">${escapeHtml(a.text)}</div>
+      <div class="when">${fmtDate(a.ts)}</div>
+      ${renderActions(a.key)}
+      ${renderComments(a.key, comments)}
+    </div>`);
+  }
+  listEl.innerHTML = parts.join('');
+}
+async function addAnswer(){
+  const name = document.getElementById('answerName').value.trim();
+  const text = document.getElementById('answerText').value.trim();
+  if(!name || !text){ toast('Заполните имя и ответ'); return; }
+  const q = await todaysQuestion();
+  const key = 'answer:'+Date.now()+':'+Math.random().toString(36).slice(2,7);
+  const ok = await safeSet(key, JSON.stringify({question:q, name, text, ts:Date.now()}), true);
+  if(ok){
+    document.getElementById('answerName').value='';
+    document.getElementById('answerText').value='';
+    toast('Ответ сохранён 💭');
+    loadAnswers();
+    loadAchievements();
+    loadTimeline();
+  } else toast('Не удалось сохранить');
+}
+
+/* ---------- Combined timeline ---------- */
+async function loadTimeline(){
+  const listEl = document.getElementById('timelineList');
+  if(!listEl) return;
+  const sources = [
+    {prefix:'wish:', label:'💌 Пожелание'},
+    {prefix:'moment:', label:'📸 Момент'},
+    {prefix:'memory:', label:'📝 Заметка'},
+    {prefix:'gratitude:', label:'🙏 Благодарность'},
+    {prefix:'answer:', label:'❓ Вопрос дня'}
+  ];
+  const all = [];
+  for(const s of sources){
+    const keys = await safeList(s.prefix, true);
+    for(const k of keys){
+      const v = await safeGet(k, true);
+      if(!v) continue;
+      let d; try{ d = JSON.parse(v); }catch(e){ continue; }
+      let title = d.name || '';
+      let body = d.text || '';
+      let img = null;
+      if(s.prefix==='moment:'){ body = d.cap || ''; img = d.img; }
+      all.push({key:k, typeLabel:s.label, title, body, img, ts:d.ts});
+    }
+  }
+  const ideaKeys = await safeList('idea:', true);
+  for(const k of ideaKeys){
+    const v = await safeGet(k, true);
+    if(!v) continue;
+    let d; try{ d = JSON.parse(v); }catch(e){ continue; }
+    if(d.done){ all.push({key:k, typeLabel:'🎡 Свидание', title:d.text, body:d.note||'', img:d.photo||null, ts:d.doneTs||d.ts, isDate:true}); }
+  }
+  all.sort((a,b)=>b.ts-a.ts);
+  if(!all.length){ listEl.innerHTML = '<div class="empty">Пока ничего нет — начните добавлять записи в разделах приложения</div>'; return; }
+  const parts = [];
+  for(const item of all.slice(0,60)){
+    const comments = await loadCommentsFor(item.key);
+    const actions = renderActions(item.key, item.isDate ? {editable:false} : {});
+    if(item.img){
+      parts.push(`
+      <div class="moment-card">
+        <img src="${item.img}">
+        <div class="moment-meta">
+          <div class="who">${item.typeLabel}${item.title?' · '+escapeHtml(item.title):''}</div>
+          ${item.body ? `<div class="cap">${escapeHtml(item.body)}</div>` : ''}
+          <div class="when">${fmtDate(item.ts)}</div>
+          ${actions}
+          ${renderComments(item.key, comments)}
+        </div>
+      </div>`);
+    } else {
+      parts.push(`
+      <div class="feed-card">
+        <div class="who">${item.typeLabel}${item.title?' · '+escapeHtml(item.title):''}</div>
+        <div class="txt">${escapeHtml(item.body||'')}</div>
+        <div class="when">${fmtDate(item.ts)}</div>
+        ${actions}
+        ${renderComments(item.key, comments)}
+      </div>`);
+    }
+  }
+  listEl.innerHTML = parts.join('');
+}
+
+function switchMore(s){
+  document.querySelectorAll('.tabX').forEach(el=>el.classList.toggle('active', el.dataset.s===s));
+  document.querySelectorAll('.subX').forEach(el=>el.classList.remove('active'));
+  document.getElementById('subX-'+s).classList.add('active');
+  if(s==='ach') loadAchievements();
+  if(s==='events') loadEvents();
+  if(s==='watch') loadWatch();
+  if(s==='qbank') loadQuestionBank();
+}
+
+/* init */
+renderTree(0);
+loadWishes();
+loadMoments();
+loadMemories();
+loadCapsules();
+loadBucket();
+loadIdeas();
+loadGratitude();
+loadAchievements();
+loadStats();
+loadEvents();
+loadWatch();
+loadAnswers();
+loadQuestionBank();
+loadTimeline();
+
+/* Скрипт теперь модульный — делаем функции, используемые в onclick="",
+   доступными глобально */
+Object.assign(window, {
+  go, switchSub, onFile, clearPreview,
+  addWish, addMoment, addMemory, addCapsule, addBucket, toggleBucket,
+  editItem, removeItem, removeComment, addComment,
+  switchMore, addIdea, removeIdea, spinWheel, addGratitude,
+  toggleDoneForm, onDateFile, clearDatePhoto, saveDateDone, editDateNote,
+  addEvent, addWatch, toggleWatch, addAnswer, editWatchReview,
+  addQuestionToBank
+});
+</script>
+</body>
+</html>
